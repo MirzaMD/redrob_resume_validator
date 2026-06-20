@@ -12,13 +12,20 @@ team_name: "Crescendo"
 primary_contact:
   name: "Mirza Mohammed Hussain Beig"
   email: "mirzahussainise2027@gmail.com"  
-  phone: "+91-7204620414"        
+  phone: "+91-7204620414"   
 
-team_member(s):
-  - name: "Mirza Mohammed Hussain Beig"
-    email: "mirzahussainise2027@gmail.com"
-    role: "AI/ML Engineer"         
-
+team_member_1:
+    name: "Mirza Mohammed Hussain Beig"
+    email: "mirzahussainise2027@gmail.com"  
+    role: "AI/ML Engineer"
+team_member_2:
+  - name: "Sharan S C"
+    email: "sharansc482@gmail.com"
+    role: "DevOps Engineer"         
+team_member_3:
+  - name: "Shaik Aharima Kulsum"
+    email: "Kulsumaiman752@gmail.com"
+    role: "Full Stack Developer" 
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
