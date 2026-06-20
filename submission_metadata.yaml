@@ -1,0 +1,93 @@
+# Redrob Hackathon — Submission Metadata Template
+#
+# Copy this file to your repo root as `submission_metadata.yaml` and fill it in.
+# The fields here should match what you submit via the portal at upload time.
+# Stage 3 review uses this file to verify your portal metadata.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "Mirza_and_team"  # Used in leaderboard and announcements
+
+primary_contact:
+  name: "Mirza Mohammed Hussain Beig"
+  email: "mirzahussainise2027@gmail.com"  
+  phone: "+91-7204620414"        
+
+team_members:
+  - name: "Mirza Mohammed Hussain Beig"
+    email: "mirzahussainise2027@gmail.com"
+    role: "AI/ML Engineer"         
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/YOUR_USERNAME/YOUR_REPO"
+# Required. Must be reachable. Private repos OK if you can grant organizer
+# access at Stage 3 (the email to add will be communicated then).
+
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+# Required. A working hosted environment where the ranker can be run on a small
+# candidate sample. See Section 10.5 of submission_spec.md for acceptable
+# platforms (HuggingFace Spaces, Streamlit Cloud, Replit, Colab, Docker, Binder).
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+# The single command that produces submission.csv from candidates.jsonl.
+# Should run end-to-end within 5 minutes on CPU with 16GB RAM and no network.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Windows local machine"
+  cpu_cores: 10                                 
+  ram_gb: 16                                    
+  python_version: "3.13.5"                      
+  os: "Windows 11"                              
+  uses_gpu_for_inference: false                 
+  has_network_during_ranking: false            
+  pre_computation_required: false               
+  pre_computation_time_minutes: 0              
+
+
+ai_tools_used:
+  - "Claude"     
+
+ai_usage_summary: |
+  Used Claude throughout development for architecture discussion, feature
+  engineering design, scorer calibration, honeypot detection logic, and
+  debugging (e.g. tracing a PowerShell path-escaping issue, a tiebreak sort
+  bug, and a notebook-vs-script score discrepancy). All scoring logic, weight
+  decisions, and validation were reviewed and tested locally by the team
+  before being treated as final. No candidate data was sent to any external
+  LLM API as part of the ranking pipeline itself — rank.py makes no network
+  calls.
+
+# ============================================================================
+# Approach summary (optional but recommended)
+# ============================================================================
+methodology_summary: |
+  Rule-based, feature-engineered ranker (no LLM calls during ranking; CPU-only,
+  ~2m20s for 100K candidates). Three weighted scoring blocks: Relevance (45%) —
+  retrieval/ranking/LLM skill matches against the JD's explicit requirements,
+  penalizing LLM skills that are framework-only with no underlying retrieval
+  experience. Depth (35%) — years of experience, product-company vs.
+  consulting-only career time, and job-description signals indicating genuine
+  production ML work rather than keyword-only skill lists, with a heavy penalty
+  for consulting-only careers per the JD's explicit disqualifier. Availability
+  (20%) — activity recency, notice period, response rate, location fit, and
+  open-to-work status. A separate honeypot detector (7 checks: impossible
+  skill/duration claims, career-duration mismatches, date-math inconsistencies,
+  etc.) excludes ~58 internally-contradictory profiles before ranking.
+  Reasoning text is template-generated from the same computed features used
+  for scoring, ensuring every claim is grounded in actual profile data.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true       
+  code_is_original_work: true       
+  no_collusion: true               
+  honeypot_check_done: true       
+  reproduction_tested: true        
