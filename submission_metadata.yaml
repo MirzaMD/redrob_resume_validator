@@ -14,7 +14,7 @@ primary_contact:
   email: "mirzahussainise2027@gmail.com"  
   phone: "+91-7204620414"        
 
-team_members:
+team_member(s):
   - name: "Mirza Mohammed Hussain Beig"
     email: "mirzahussainise2027@gmail.com"
     role: "AI/ML Engineer"         
@@ -22,9 +22,7 @@ team_members:
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "https://github.com/YOUR_USERNAME/YOUR_REPO"
-# Required. Must be reachable. Private repos OK if you can grant organizer
-# access at Stage 3 (the email to add will be communicated then).
+github_repo: "https://github.com/MirzaMD/redrob_resume_validator"
 
 sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
 # Required. A working hosted environment where the ranker can be run on a small
